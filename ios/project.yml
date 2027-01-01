@@ -2,7 +2,7 @@ name: Tethercam
 options:
   bundleIdPrefix: org.tethercam
   deploymentTarget:
-    iOS: "16.0"
+    iOS: "15.0"
   createIntermediateGroups: true
 settings:
   base:

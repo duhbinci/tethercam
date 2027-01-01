@@ -5,7 +5,7 @@ import PackageDescription
 
 let package = Package(
     name: "Tethercam",
-    platforms: [.iOS(.v16)],
+    platforms: [.iOS(.v15)],
     products: [.library(name: "Tethercam", targets: ["Tethercam"])],
     targets: [
         // Wi-Fi transport crypto; the Xcode build reaches it through the bridging header instead.

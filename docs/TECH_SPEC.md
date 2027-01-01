@@ -46,7 +46,7 @@ transport; an opt-in, paired, encrypted Wi-Fi transport is milestone M11 (§14).
 - Apple Mobile Device Service (installed by the Apple Devices app or iTunes).
 - Linux x86_64 (M9): kernel with `v4l2loopback` (DKMS), `usbmuxd` from the distro, FFmpeg ≥ 6. Ubuntu
   24.04+ and Fedora 40+ are the tested targets.
-- iOS 16+ (for the `AVCaptureDevice` and VideoToolbox low-latency APIs we use). Built with Xcode 16+.
+- iOS 15+ (for the `AVCaptureDevice` and VideoToolbox low-latency APIs we use). Built with Xcode 16+.
 
 ## 3. Architecture
 

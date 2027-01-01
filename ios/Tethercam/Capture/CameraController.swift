@@ -55,7 +55,7 @@ final class CameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDele
         }
     }
 
-    /// iOS 16: map device orientation changes to a capture angle.
+    /// iOS 15 and 16: map device orientation changes to a capture angle.
     private func observeDeviceOrientation() {
         DispatchQueue.main.async { [weak self] in
             UIDevice.current.beginGeneratingDeviceOrientationNotifications()

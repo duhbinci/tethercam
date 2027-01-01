@@ -286,7 +286,7 @@ shows black by default, or the placeholder for `agent_status` when `placeholder_
   Targets: `tcam_common` (static), `tethercam-agent`, `tethercam-vcam` (DLL + `.def` exporting
   `DllGetClassObject`, `DllCanUnloadNow`, `DllRegisterServer`, `DllUnregisterServer`), `tcprobe`,
   `fakephone`, `tcam_tests`.
-- **iOS:** XcodeGen `project.yml`, deployment target iOS 16, Swift 5 language mode. `xcodebuild test` on the simulator
+- **iOS:** XcodeGen `project.yml`, deployment target iOS 15, Swift 5 language mode. `xcodebuild test` on the simulator
   covers the protocol/packetizer tests (the camera isn't available in the simulator).
 - **CI (GitHub Actions):** `ci.yml` calls the reusable Windows and iOS workflows. Successful main
   builds publish a versioned MSI, sideloadable IPA and checksums, then update the AltStore source.

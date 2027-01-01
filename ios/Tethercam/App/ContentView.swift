@@ -21,7 +21,7 @@ struct ContentView: View {
         .sheet(isPresented: $showWireless) { WirelessSheet(model: model) }
         .preferredColorScheme(.dark)
         .statusBarHidden()
-        .persistentSystemOverlays(.hidden)
+        .hidesSystemOverlays()
         .task { await model.activate() }
         .onChange(of: scenePhase) { phase in
             if phase == .active { Task { await model.activate() } }
@@ -179,13 +179,24 @@ struct ContentView: View {
 
 // MARK: Components
 
+private extension View {
+    /// Hides the Home indicator where the system supports it (iOS 16+).
+    @ViewBuilder func hidesSystemOverlays() -> some View {
+        if #available(iOS 16.0, *) {
+            persistentSystemOverlays(.hidden)
+        } else {
+            self
+        }
+    }
+}
+
 /// Wireless settings: the opt-in toggle and the PCs paired over USB.
 private struct WirelessSheet: View {
     @ObservedObject var model: AppModel
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
+        NavigationView {
             Form {
                 Section {
                     Toggle("Wireless", isOn: Binding(get: { model.wireless }, set: { model.setWireless($0) }))
@@ -222,6 +233,7 @@ private struct WirelessSheet: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
         }
+        .navigationViewStyle(.stack)
     }
 }
 

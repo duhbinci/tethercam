@@ -26,7 +26,7 @@ For OBS, Streamlabs, Teams, Zoom and browser setup, see [STREAMING.md](STREAMING
 |---|---|
 | PC | Windows 11, 64-bit |
 | Apple's USB driver | The **Apple Devices** app from the Microsoft Store (or iTunes) |
-| iPhone | iOS 16 or later. Tested on iPhone 15 Pro Max |
+| iPhone | iOS 15 or later. Tested on iPhone 15 Pro Max |
 | Cable | A USB **data** cable (charge-only cables don't work) |
 | To install the iPhone app | [AltStore](https://altstore.io) or [Sideloadly](https://sideloadly.io) and a (free) Apple ID |
 
