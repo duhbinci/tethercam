@@ -88,7 +88,7 @@ jobs:
           mkdir out
           cp dist/tethercam-windows/Tethercam-*.msi out/
           cp dist/tethercam-linux-*/Tethercam-* out/
-          cp dist/tethercam-ios/Tethercam-unsigned.ipa out/
+          cp dist/tethercam-ios/* out/
           cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Tag and publish release
         # Creates the tag on this commit. Tags pushed with the workflow token don't start other runs.
@@ -99,7 +99,7 @@ jobs:
           # Every green main build is published as the latest release.
           gh release create "v$VERSION" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
             --title "Tethercam v$VERSION" --generate-notes \
-            --notes "Windows: install the MSI (needs Windows 11 and the Apple Devices app). Linux: install the .deb for your Ubuntu release or the .rpm for Fedora (needs v4l2loopback; see docs/USER_GUIDE.md). iPhone: add the AltStore source https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/altstore/source.json, or sideload Tethercam-unsigned.ipa with Sideloadly/AltStore (signs it with your Apple ID). See README for details."
+            --notes "Windows: install the MSI (needs Windows 11 and the Apple Devices app). Linux: install the .deb for your Ubuntu release or the .rpm for Fedora (needs v4l2loopback; see docs/USER_GUIDE.md). iPhone: add the AltStore source https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/altstore/source.json, or sideload Tethercam-unsigned.ipa with Sideloadly/AltStore (signs it with your Apple ID). Jailbroken iPhone: add https://poko.kshitizwagle.com.np to Sileo, Zebra or Cydia. TrollStore: open Tethercam.tipa. See README for details."
       - name: Add the release to the AltStore source
         # Commits to main with [skip ci]; altstore/** is also in paths-ignore above.
         env:

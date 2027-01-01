@@ -20,7 +20,8 @@ and the Camera app can use. No account, no watermark, no overlays: plug in the c
    [Releases](https://github.com/duhbinci/tethercam/releases/latest).
 2. **iPhone:** in AltStore add the source
    `https://raw.githubusercontent.com/duhbinci/tethercam/main/altstore/source.json` and install
-   Tethercam (or sideload `Tethercam-unsigned.ipa` from the release).
+   Tethercam (or sideload `Tethercam-unsigned.ipa` from the release). Jailbroken: add
+   `https://poko.kshitizwagle.com.np` to Sileo, Zebra or Cydia. TrollStore: open `Tethercam.tipa` from the release.
 3. Plug in the iPhone, tap **Trust**, open Tethercam, and choose
    **Tethercam (Windows Virtual Camera)** in your app.
 

@@ -42,7 +42,18 @@ jobs:
           codesign -d --entitlements :- Payload/Tethercam.app
           zip -qry Tethercam-unsigned.ipa Payload
           ls -l Tethercam-unsigned.ipa
+      - name: Package for jailbreaks and TrollStore
+        # .deb for Sileo, Zebra and Cydia, .tipa for TrollStore. duhbinci/poko serves the .debs from the release.
+        working-directory: ios
+        run: |
+          curl -fsSL -o ldid https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_macosx_arm64
+          echo "99b8c3052c188184e259b9c512f8ceb7c40ca89e44c99bb96b38c4bd635ff4df  ldid" | shasum -a 256 -c
+          chmod +x ldid
+          mkdir packages && cp Tethercam-unsigned.ipa packages/
+          python3 ../scripts/package_jailbreak.py Tethercam-unsigned.ipa --ldid ldid --out packages \
+            --author duhbinci --homepage https://github.com/duhbinci/tethercam --description "Use your iPhone as a webcam on Windows and Linux over USB" \
+            --icon https://raw.githubusercontent.com/duhbinci/poko/main/altstore/icons/tethercam.png
       - uses: actions/upload-artifact@v4
         with:
           name: tethercam-ios
-          path: ios/Tethercam-unsigned.ipa
+          path: ios/packages/
